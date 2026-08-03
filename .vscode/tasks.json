@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build debug",
+            "type": "process",
+            "command": "C:/raylib/w64devkit/bin/g++.exe",
+            "args": [
+                "-B",
+                "C:/raylib/w64devkit/bin/",
+                "${workspaceFolder}/src/main.cpp",
+                "-o",
+                "${workspaceFolder}/src/main.exe",
+                "-I",
+                "C:/raylib/raylib/src",
+                "-I",
+                "${workspaceFolder}/lib",
+                "-L",
+                "C:/raylib/raylib/src",
+                "-L",
+                "${workspaceFolder}/lib",
+                "-lraylib",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}  

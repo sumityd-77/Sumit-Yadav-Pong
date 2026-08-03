@@ -1,0 +1,24 @@
+# Enable WORKSPACE (required for Bazel 8+)
+common --enable_workspace
+
+# Default to Apple Silicon
+build --cpu=darwin_arm64
+build --host_cpu=darwin_arm64
+
+# Universal binary configuration (both arm64 and x86_64)
+build:universal --macos_cpus=arm64,x86_64
+
+# Intel-only configuration
+build:intel --cpu=darwin_x86_64
+build:intel --host_cpu=darwin_x86_64
+
+# C++ standard
+build --cxxopt=-std=c++17
+
+# Optimization flags
+build:opt --compilation_mode=opt
+build:dbg --compilation_mode=dbg
+
+# Output configuration
+build --verbose_failures
+build --show_timestamps

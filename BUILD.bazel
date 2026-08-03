@@ -1,0 +1,19 @@
+cc_binary(
+    name = "raylib_game",
+    srcs = glob(["src/*.cpp", "src/*.h"]),
+    deps = ["@raylib//:raylib"],
+    copts = [
+        "-std=c++17",
+        "-Wall",
+        "-Isrc",
+    ],
+    linkopts = select({
+        "@platforms//os:macos": [
+            "-framework OpenGL",
+            "-framework Cocoa",
+            "-framework IOKit",
+            "-framework CoreVideo",
+        ],
+        "//conditions:default": [],
+    }),
+)
